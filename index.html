@@ -250,11 +250,6 @@ header .wrap{position:relative;z-index:1}
 .scan .art svg{max-width:260px}
 .tw{stroke-dasharray:6 6;animation:dash 1.2s linear infinite}
 @media (max-width:760px){.feat{grid-template-columns:1fr}.art{border-left:0;border-top:1px solid var(--line);order:-1}}
-.repos{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:8px}
-.repo{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;display:block;transition:border-color .2s}
-.repo:hover{border-color:var(--trace)}
-.repo b{display:block;margin-bottom:4px;font-weight:600}
-.repo span{color:var(--mut);font-size:14px}
 </style>
 <div class="wrap">
   <p class="eyebrow">Projects</p>
@@ -300,10 +295,6 @@ header .wrap{position:relative;z-index:1}
     </div>
   </a>
 
-  <div id="repos-section" hidden>
-    <p class="eyebrow" style="margin-top:36px">More on GitHub</p>
-    <div class="repos" id="repos"></div>
-  </div>
 </div>
 </section>
 
@@ -388,20 +379,6 @@ footer a:hover{color:var(--ink)}
 (function(){
   document.getElementById("yr").textContent=new Date().getFullYear();
 
-  // Live repo list; stays hidden if the request fails.
-  var skip={"mohammed-iris.github.io":1,"rf-academy":1,"scanarr":1};
-  fetch("https://api.github.com/users/mohammed-iris/repos?per_page=100&sort=pushed")
-    .then(function(r){return r.ok?r.json():[]})
-    .then(function(list){
-      var box=document.getElementById("repos");
-      list.filter(function(r){return !r.fork&&!skip[r.name.toLowerCase()]}).forEach(function(r){
-        var a=document.createElement("a");a.className="repo";a.href=r.html_url;
-        var b=document.createElement("b");b.textContent=r.name;
-        var s=document.createElement("span");s.textContent=r.description||"";
-        a.appendChild(b);a.appendChild(s);box.appendChild(a);
-      });
-      if(box.children.length)document.getElementById("repos-section").hidden=false;
-    }).catch(function(){});
 
   // Amplitude-modulated carrier, drawn live.
   var c=document.getElementById("wave"),g=c.getContext("2d"),still=matchMedia("(prefers-reduced-motion:reduce)").matches;
