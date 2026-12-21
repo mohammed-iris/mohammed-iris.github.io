@@ -41,7 +41,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .menu{display:flex;gap:22px;align-items:center;font-size:15px;color:var(--mut)}
 .menu a:hover{color:var(--ink)}
 .menu .in{color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-weight:600}
-@media (max-width:760px){.menu a:not(.in){display:none}.brand small{display:none}}
+@media (max-width:860px){.menu a:not(.in){display:none}.brand small{display:none}}
 </style>
 <div class="wrap">
   <a class="brand" href="#top" aria-label="Resonant Curiosity">
@@ -49,7 +49,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
     <span>Resonant Curiosity</span> <small>Mohammed Iris</small>
   </a>
   <div class="menu">
-    <a href="#about">About</a><a href="#work">Work</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+    <a href="#about">About</a><a href="#work">Work</a><a href="#projects">Projects</a><a href="#reading">Reading</a><a href="#contact">Contact</a>
     <a class="in" href="https://www.linkedin.com/in/mohammediris/">LinkedIn ↗</a>
   </div>
 </div>
@@ -243,6 +243,7 @@ header .wrap{position:relative;z-index:1}
 .feat .txt{padding:28px}
 .feat h3{font:400 30px Newsreader,Georgia,serif;margin:0 0 8px}
 .feat p{color:var(--mut);margin:0 0 16px}
+.feat p.eyebrow{margin:0 0 14px;color:var(--hot)}
 .feat .go{color:var(--hot);font-weight:600}
 .art{background:var(--surf);border-left:1px solid var(--line);display:grid;place-items:center;min-height:220px;padding:18px}
 .art svg{width:100%;max-width:300px}
@@ -306,13 +307,55 @@ header .wrap{position:relative;z-index:1}
 </div>
 </section>
 
-<section id="contact">
+<section id="reading">
+<style>
+.rd{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
+.col h3{font:500 12px "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--trace);margin:0 0 12px;display:flex;align-items:center;gap:8px}
+.col h3::before{content:"";width:18px;height:2px;background:var(--trace)}
+.lk{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px;transition:border-color .2s,transform .2s}
+.lk:hover{border-color:var(--hot);transform:translateX(3px)}
+.lk b{display:flex;justify-content:space-between;gap:10px;font:400 19px Newsreader,Georgia,serif}
+.lk b::after{content:"↗";color:var(--hot);font:400 15px "IBM Plex Sans",sans-serif}
+.lk em{display:block;font:400 11.5px "IBM Plex Mono",monospace;color:var(--mut);font-style:normal;margin:2px 0 6px}
+.lk span{font-size:14.5px;color:var(--mut);display:block}
+.note{font-size:13px;color:var(--mut);margin:18px 0 0}
+</style>
+<div class="wrap">
+  <p class="eyebrow">Curated reading</p>
+  <h2 class="sec">Where I go to learn</h2>
+  <p class="lede">The blogs and references I trust for radio, networking and building things. Worth bookmarking.</p>
+  <div class="rd">
+    <div class="col">
+      <h3>RF and radar</h3>
+      <a class="lk" href="https://www.electronics-notes.com/"><b>Electronics Notes</b><em>electronics-notes.com</em><span>A broad reference for electronics, radio and wireless: the concepts explained clearly.</span></a>
+      <a class="lk" href="https://www.microwaves101.com/"><b>Microwaves101</b><em>microwaves101.com</em><span>Microwave and RF information for engineers, with an encyclopedia and calculators.</span></a>
+      <a class="lk" href="https://www.radartutorial.eu/"><b>Radar Tutorial</b><em>radartutorial.eu</em><span>Radar fundamentals from the ground up, with plenty of diagrams.</span></a>
+    </div>
+    <div class="col">
+      <h3>Networking</h3>
+      <a class="lk" href="https://blog.ipspace.net/"><b>ipSpace.net blog</b><em>blog.ipspace.net</em><span>Ivan Pepelnjak on network architecture, design and automation.</span></a>
+      <a class="lk" href="https://packetpushers.net/"><b>Packet Pushers</b><em>packetpushers.net</em><span>Podcasts and articles written by and for working network engineers.</span></a>
+      <a class="lk" href="https://www.practicalnetworking.net/"><b>Practical Networking</b><em>practicalnetworking.net</em><span>Networking presented simply and practically, from the basics upward.</span></a>
+    </div>
+    <div class="col">
+      <h3>Builders and curious minds</h3>
+      <a class="lk" href="https://jvns.ca/"><b>Julia Evans</b><em>jvns.ca</em><span>Curious, friendly explanations of how computers and tools really work.</span></a>
+      <a class="lk" href="https://eater.net/"><b>Ben Eater</b><em>eater.net</em><span>Build it from scratch to understand it: computers and networking from first principles.</span></a>
+      <a class="lk" href="https://hackaday.com/"><b>Hackaday</b><em>hackaday.com</em><span>Fresh hardware and software projects, every day.</span></a>
+    </div>
+  </div>
+  <p class="note">These are third-party sites I read and recommend. I'm not affiliated with them.</p>
+</div>
+</section>
+
+<section id="contact" style="padding-top:0">
 <style>
 .contact{position:relative;overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:clamp(28px,6vw,56px);text-align:center}
 .contact::before{content:"";position:absolute;left:50%;top:50%;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;border:1px solid var(--line);box-shadow:0 0 0 70px transparent,0 0 0 71px var(--line),0 0 0 140px transparent,0 0 0 141px var(--line);opacity:.7;pointer-events:none}
 .contact>*{position:relative}
 .contact h2{font:400 clamp(28px,5vw,44px)/1.12 Newsreader,Georgia,serif;margin:0 0 12px}
 .contact p{color:var(--mut);max-width:520px;margin:0 auto 26px}
+.contact p.eyebrow{color:var(--hot);margin:0 auto 14px}
 .contact .cta{justify-content:center}
 </style>
 <div class="wrap">
@@ -361,7 +404,7 @@ footer a:hover{color:var(--ink)}
     }).catch(function(){});
 
   // Amplitude-modulated carrier, drawn live.
-  var c=document.getElementById("wave"),g=c.getContext("2d"),still=matchMedia("(prefers-reduced-motion:reduce)").matches,t0=0;
+  var c=document.getElementById("wave"),g=c.getContext("2d"),still=matchMedia("(prefers-reduced-motion:reduce)").matches;
   function size(){var r=c.getBoundingClientRect(),d=window.devicePixelRatio||1;c.width=r.width*d;c.height=r.height*d;g.setTransform(d,0,0,d,0,0)}
   function css(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
   function draw(ts){
