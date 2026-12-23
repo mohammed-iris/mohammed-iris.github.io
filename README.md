@@ -1,6 +1,6 @@
 # Resonant Curiosity
 
-Source of [mohammed-iris.github.io](https://mohammed-iris.github.io/): the main page, the five sections and the project pages.
+Source of [mohammediris.com](https://mohammediris.com/): the main page, the five sections and the project pages.
 
 ```sh
 npm ci
