@@ -1,4 +1,4 @@
-// The site's colours and fonts for pages that are not built by Astro (public/labs, /aluvahome/).
+// The site's colours and fonts for pages that are not built by Astro (public/labs).
 import type { APIRoute } from "astro";
 import sans400 from "@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2?url";
 import sans500 from "@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-500-normal.woff2?url";
