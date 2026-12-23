@@ -10,7 +10,7 @@ const seen = new Set<string>();
 const recent = [...items].sort((a, b) => +b.data.updated - +a.data.updated).filter((i) => { const k = i.data.section.id; if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 4);
 const n = sections.length;
 ---
-<Base description="Projects and studies by Mohammed Iris: radio, radar, networks, software and 3D.">
+<Base description="Projects and studies by Mohammed Iris: radio, radar, networks and software.">
   <main id="main" class="wrap home">
     <div class="intro">
       <h1>Follow the signal.</h1>
