@@ -1,0 +1,77 @@
+---
+import "@fontsource-variable/newsreader";
+import "@fontsource/ibm-plex-sans/400.css";
+import "@fontsource/ibm-plex-sans/500.css";
+import "@fontsource/ibm-plex-sans/600.css";
+import "../styles/site.css";
+import { tokenCss } from "../lib/tokens";
+import { getItems, getSections, itemHref } from "../lib/site";
+
+interface Props { title?: string; description: string; section?: string }
+const { title, description, section } = Astro.props;
+const sections = await getSections();
+const names = new Map(sections.map((s) => [s.id, s.data.title]));
+const seen = new Set<string>();
+const index = (await getItems()).flatMap((i) => {
+  const href = itemHref(i);
+  if (seen.has(href)) return [];
+  seen.add(href);
+  return [{ t: i.data.title, s: names.get(i.data.section.id), h: href, k: [i.data.summary, i.data.kind, ...i.data.keywords].join(" ").toLowerCase() }];
+});
+const here = Astro.url.pathname;
+const cur = (p: string) => (here === p ? "page" : undefined);
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title ? `${title} · Resonant Curiosity` : "Resonant Curiosity · Mohammed Iris"}</title>
+<meta name="description" content={description}>
+<link rel="canonical" href={new URL(here, Astro.site)}>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<style is:inline set:html={tokenCss}></style>
+<script is:inline>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15.5" fill="none" stroke="var(--trace)" stroke-width="1.5"/><path d="M5 17c3-9 5-9 8 0s5 9 8 0 5-9 8 0" fill="none" stroke="var(--signal)" stroke-width="2" stroke-linecap="round"/></svg>Resonant Curiosity</a>
+  <button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16"/></svg></button>
+  <nav class="nav" id="nav" aria-label="Main">
+    {sections.map((s) => <a href={`/${s.id}/`} aria-current={s.id === section ? "true" : undefined}>{s.data.title}</a>)}
+    <span class="gap"></span>
+    <div class="find"><input type="search" placeholder="Search" aria-label="Search" autocomplete="off"><ul hidden></ul></div>
+    <a href="/map/" aria-current={cur("/map/")}>Map</a>
+    <a href="/about/" aria-current={cur("/about/")}>About</a>
+  </nav>
+</header>
+<slot />
+<footer class="foot"><div class="wrap"><span>© {new Date().getFullYear()} Mohammed Iris</span><nav aria-label="Elsewhere"><a href="https://github.com/mohammed-iris">GitHub</a><a href="https://www.linkedin.com/in/mohammediris/">LinkedIn</a></nav></div></footer>
+<script is:inline type="application/json" id="index" set:html={JSON.stringify(index).replace(/</g, "\\u003c")}></script>
+<script>
+  const nav = document.querySelector<HTMLElement>("#nav")!, menu = document.querySelector<HTMLButtonElement>(".menu")!;
+  menu.addEventListener("click", () => menu.setAttribute("aria-expanded", String(nav.classList.toggle("open"))));
+  const index: { t: string; s: string; h: string; k: string }[] = JSON.parse(document.querySelector("#index")!.textContent!);
+  const box = document.querySelector<HTMLElement>(".find")!, input = box.querySelector("input")!, list = box.querySelector("ul")!;
+  const close = () => { list.hidden = true; };
+  input.addEventListener("input", () => {
+    const words = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    if (!words.length) return close();
+    const hits = index.filter((x) => words.every((w) => `${x.t} ${x.s} ${x.k}`.toLowerCase().includes(w)))
+      .sort((a, b) => Number(b.t.toLowerCase().includes(words[0])) - Number(a.t.toLowerCase().includes(words[0]))).slice(0, 8);
+    list.replaceChildren(...hits.map((x) => { const li = document.createElement("li"), a = document.createElement("a"), s = document.createElement("span"); a.href = x.h; a.textContent = x.t; s.textContent = x.s; a.append(s); li.append(a); return li; }));
+    if (!hits.length) { const li = document.createElement("li"); li.className = "none"; li.textContent = "No results"; list.append(li); }
+    list.hidden = false;
+  });
+  input.addEventListener("keydown", (e) => { if (e.key === "Enter") list.querySelector("a")?.click(); });
+  box.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") { close(); input.focus(); return; }
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+    const all = [input, ...list.querySelectorAll("a")], i = all.indexOf(document.activeElement as HTMLAnchorElement);
+    e.preventDefault(); all[Math.max(0, Math.min(all.length - 1, i + (e.key === "ArrowDown" ? 1 : -1)))]?.focus();
+  });
+  document.addEventListener("click", (e) => { if (!box.contains(e.target as Node)) close(); });
+</script>
+</body>
+</html>

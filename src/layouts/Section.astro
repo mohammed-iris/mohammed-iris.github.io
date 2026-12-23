@@ -1,0 +1,16 @@
+---
+import Base from "./Base.astro";
+import { getItems, groupsOf, inSection, itemHref, type Section } from "../lib/site";
+interface Props { title?: string; description: string; section: Section; framed?: boolean }
+const { title, description, section, framed } = Astro.props;
+const groups = groupsOf(inSection(await getItems(), section.id));
+---
+<Base title={title} description={description} section={section.id}>
+  <div class="shell">
+    <aside class="side" aria-label={section.data.title}>
+      <a class="home" href="/"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9.5 3L4.5 8l5 5"/></svg>Main page</a>
+      {groups.map(([name, list]) => <><h2>{name}</h2>{list.map((i) => <a href={itemHref(i)} aria-current={Astro.url.pathname === itemHref(i) ? "page" : undefined}>{i.data.title}</a>)}</>)}
+    </aside>
+    <main id="main" class:list={["page", { framed }]}><slot /></main>
+  </div>
+</Base>

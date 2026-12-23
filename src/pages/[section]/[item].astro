@@ -1,0 +1,34 @@
+---
+import { Image } from "astro:assets";
+import { render } from "astro:content";
+import Layout from "../../layouts/Section.astro";
+import { getItems, getSections, hasPage } from "../../lib/site";
+export const getStaticPaths = async () => {
+  const sections = await getSections();
+  return (await getItems()).filter(hasPage).map((item) => ({
+    params: { section: item.data.section.id, item: item.id },
+    props: { item, section: sections.find((s) => s.id === item.data.section.id)! },
+  }));
+};
+const { item, section } = Astro.props;
+const d = item.data;
+const { Content } = await render(item);
+---
+<Layout title={d.title} description={d.summary} section={section} framed={!!d.embed}>
+  <div class="head">
+    <div>
+      <nav class="path" aria-label="Path"><a href="/">Home</a><span aria-hidden="true">/</span><a href={`/${section.id}/`}>{section.data.title}</a></nav>
+      <h1>{d.title}</h1>
+      <p>{d.summary}</p>
+    </div>
+    <div class="acts">
+      {d.embed && <a class="btn" href={d.embed}>Full screen</a>}
+      {d.download && <a class="btn main" href={d.download}>Download</a>}
+      {d.source && <a class="btn" href={d.source}>Source</a>}
+    </div>
+  </div>
+  {d.embed ? <iframe src={d.embed} title={d.title} allow="fullscreen"></iframe> : <>
+    {d.image && <div class="shot"><Image src={d.image} alt={d.alt!} width={1400} loading="eager" /></div>}
+    <div class="prose"><Content /></div>
+  </>}
+</Layout>

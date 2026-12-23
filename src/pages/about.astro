@@ -1,0 +1,33 @@
+---
+import Base from "../layouts/Base.astro";
+const work = [
+  ["Enterprise networking", "Campus and multi-floor switching, routing and Wi-Fi 7.", "Cisco, Aruba, Ruckus, Huawei"],
+  ["Security and secure WAN", "High-availability firewalls, segmentation, VPN and SD-WAN.", "FortiGate"],
+  ["Radar and RF systems", "Integration and troubleshooting of X-band radar sites.", "Terma SCANTER"],
+  ["Surveillance and sensors", "CCTV, access control and sensor networks on segregated infrastructure.", "Milestone VMS"],
+  ["Command and control sites", "Data centre builds across 20+ field locations, with integration and handover.", ""],
+  ["Design and documentation", "High-level designs, bills of quantities, monitoring evaluations and runbooks.", ""],
+];
+const reading: [string, [string, string][]][] = [
+  ["RF and radar", [["Electronics Notes", "https://www.electronics-notes.com/"], ["Microwaves101", "https://www.microwaves101.com/"], ["Radar Tutorial", "https://www.radartutorial.eu/"]]],
+  ["Networking", [["ipSpace.net", "https://blog.ipspace.net/"], ["Packet Pushers", "https://packetpushers.net/"], ["Practical Networking", "https://www.practicalnetworking.net/"]]],
+  ["Engineering", [["Julia Evans", "https://jvns.ca/"], ["Ben Eater", "https://eater.net/"], ["Hackaday", "https://hackaday.com/"]]],
+];
+---
+<Base title="About" description="Mohammed Iris, senior network engineer in Abu Dhabi.">
+  <main id="main" class="wrap about">
+    <div class="head"><div><h1>Mohammed Iris</h1><p>Senior network engineer, Abu Dhabi</p></div><div class="acts"><a class="btn main" href="https://www.linkedin.com/in/mohammediris/">LinkedIn</a><a class="btn" href="https://github.com/mohammed-iris">GitHub</a></div></div>
+    <p class="bio">Nine-plus years designing, securing and commissioning networks for critical infrastructure in the UAE: firewalls, switching, SD-WAN, radar and surveillance systems.</p>
+    <section class="rows"><h2>Work</h2><ul>{work.map(([t, s, k]) => <li><div><b>{t}</b><span class="k">{k}</span><span class="s">{s}</span></div></li>)}</ul></section>
+    <section class="rows"><h2>Reading</h2><div class="read">{reading.map(([g, l]) => <div><h3>{g}</h3>{l.map(([t, u]) => <a href={u}>{t}</a>)}</div>)}</div></section>
+  </main>
+</Base>
+<style>
+  .about{padding-block:48px 72px;flex:1}h1{font-size:clamp(38px,5vw,60px)}
+  .bio{font:400 clamp(20px,2.2vw,25px)/1.45 var(--serif);max-width:44ch}
+  .rows li div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;height:100%;padding:16px 0;border-top:1px solid var(--line)}
+  .rows .k{grid-column:1/-1;order:3}
+  .read{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:28px 48px}
+  h3{font:600 15px/1.4 var(--sans);letter-spacing:0;color:var(--muted);margin-bottom:6px}
+  .read a{display:flex;align-items:center;min-height:44px;border-top:1px solid var(--line);text-decoration:none}
+</style>

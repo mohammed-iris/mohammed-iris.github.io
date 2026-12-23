@@ -1,0 +1,18 @@
+---
+import { Image } from "astro:assets";
+import { getEntry } from "astro:content";
+import Layout from "../../layouts/Section.astro";
+import { getItems, getSections, groupsOf, inSection, itemHref } from "../../lib/site";
+export const getStaticPaths = async () => (await getSections()).map((s) => ({ params: { section: s.id }, props: { section: s } }));
+const { section } = Astro.props;
+const lead = await getEntry(section.data.lead);
+const groups = groupsOf(inSection(await getItems(), section.id).filter((i) => i.id !== lead.id));
+---
+<Layout title={section.data.title} description={section.data.summary} section={section}>
+  <div class="head"><div><h1>{section.data.title}</h1><p>{section.data.summary}</p></div></div>
+  <a class="lead" href={itemHref(lead)}>
+    {lead.data.image && <Image src={lead.data.image} alt={lead.data.alt!} width={1000} loading="eager" />}
+    <div><h2>{lead.data.title}</h2><p class="muted">{lead.data.summary}</p></div>
+  </a>
+  {groups.map(([name, list]) => <section class="rows"><h2>{name}</h2><ul>{list.map((i) => <li><a href={itemHref(i)}><b>{i.data.title}</b><span class="k">{i.data.kind}</span><span class="s">{i.data.summary}</span></a></li>)}</ul></section>)}
+</Layout>
