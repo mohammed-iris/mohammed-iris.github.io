@@ -18,6 +18,18 @@ for (const page of pages) {
   for (const [tag] of html.matchAll(/<img[^>]*>/g)) if (!/alt="[^"]+"/.test(tag)) fail(`image without alt text: ${tag.slice(0, 80)}`);
 }
 
+// Full-screen labs: shared colours and fonts, nothing from another host, and a way back.
+for (const page of walk(join(dist, "labs")).filter((p) => p.endsWith(".html"))) {
+  const html = readFileSync(page, "utf8"), fail = (m) => errors.push(`${page}: ${m}`);
+  if (!/<a [^>]*href="\/"/.test(html)) fail("no link to the main page");
+  if (!html.includes('href="/shared.css"')) fail("does not use /shared.css");
+  for (const [, url] of html.matchAll(/<(?:script|link)[^>]+(?:src|href)="(https?:[^"]*)"/g)) fail(`loads ${url}`);
+}
+// Addresses in the other repos on this domain. Update the list when one moves.
+const routes = readFileSync("scripts/rf-academy-routes.txt", "utf8").split("\n").filter(Boolean);
+for (const page of pages) for (const [, hash] of readFileSync(page, "utf8").matchAll(/href="\/rf-academy\/#([^"]+)"/g))
+  if (!routes.includes(hash)) errors.push(`${page}: unknown RF Academy address #${hash}`);
+
 const { color } = JSON.parse(readFileSync("src/styles/tokens.json", "utf8"));
 const lum = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)).reduce((s, c, i) => s + c * [0.2126, 0.7152, 0.0722][i], 0);
 const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };

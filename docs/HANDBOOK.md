@@ -9,6 +9,7 @@
 | `/<section>/<item>/` | Project pages and framed simulations | this one |
 | `/map/`, `/about/` | Map of all work, profile | this one |
 | `/labs/<id>/` | Standalone simulations, full screen | this one |
+| `/shared.css` | Colours and fonts for pages Astro does not build | this one |
 | `/rf-academy/` | Story, atlas, roadmap, radio and radar labs | rf-academy |
 
 ## Publishing
@@ -53,6 +54,7 @@ The build stops if a field is missing, unknown or misspelled.
 - No client names, site details, real addresses or logs, screenshots included.
 - Works on a phone and with a keyboard.
 - Screenshots match the current version.
+- Every link opens for a visitor who is not signed in. A file in a private repo does not.
 
 ## Writing
 
@@ -69,7 +71,10 @@ The build stops if a field is missing, unknown or misspelled.
 - Colours come from `src/styles/tokens.json`, with dark and light values. `signal` marks the current item and the one main button. `trace` marks links and live lines.
 - Newsreader for titles, IBM Plex Sans for everything else.
 - In field animations orange is E, cyan is H and violet is power. Nothing else in those views uses them.
-- Corners: 8 px on controls, 12 px on pictures. Motion stops under reduced motion.
+- Corners: 8 px on controls, 12 px on pictures, cards and panels. Motion stops under reduced motion.
+- Controls are 44 px high on pages. In labs and instruments they are 36 px, and 44 px by touch.
+- In labs, sliders, ticks and the main button use `trace`, because orange belongs to E there. `signal` still marks what is on.
+- Pages in `public/labs/` and other repos on this domain link `/shared.css`, load nothing from other hosts, and have a "Main page" link when they are not in a frame.
 
 ## Standards
 
