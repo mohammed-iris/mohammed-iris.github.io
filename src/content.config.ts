@@ -8,6 +8,7 @@ const sections = defineCollection({
     title: z.string(),
     order: z.number(),
     summary: z.string(),
+    line: z.string().max(40), // shown on the home page: suggests, never explains or gives steps
     lead: reference("items"),
   }).strict(),
 });

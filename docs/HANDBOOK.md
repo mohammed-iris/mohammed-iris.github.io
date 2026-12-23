@@ -59,6 +59,7 @@ The build stops if a field is missing, unknown or misspelled.
 
 - Titles name the thing. A question is used as a title only in teaching material, and only when the question is the lesson.
 - State facts. No instructions for obvious controls, no explanations of the page itself, no slogans.
+- The home page has one opening line and one `line` per section (40 characters at most). They suggest. They never explain, give steps or describe what a control does.
 - One summary line per item. Technical terms are fine; do not define them outside teaching pages.
 - Sentence case. No exclamation marks, no emoji, no first-person commentary.
 - No tours, welcome messages, "coming soon" or placeholders. Unfinished work stays a draft.

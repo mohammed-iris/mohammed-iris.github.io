@@ -12,15 +12,11 @@ const n = sections.length;
 <Base description="Projects and studies by Mohammed Iris: radio, radar, networks, software and 3D.">
   <main id="main" class="wrap home">
     <div class="intro">
-      <h1>Resonant Curiosity</h1>
-      <div class="who">
-        <p class="name">Mohammed Iris</p>
-        <p class="muted">Senior network engineer, Abu Dhabi. Networks, radar and surveillance systems for critical infrastructure.</p>
-        <p class="links"><a href="/about/">About</a><a href="https://www.linkedin.com/in/mohammediris/">LinkedIn</a><a href="https://github.com/mohammed-iris">GitHub</a></p>
-      </div>
+      <p class="by"><b>Mohammed Iris</b><span>Senior network engineer, Abu Dhabi</span></p>
+      <h1>Follow the signal.</h1>
     </div>
     <div class="tuner" data-n={n}>
-      <svg viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path class="grid"/><path class="tr"/><path class="needle"/></svg>
+      <svg viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path class="grid"/>{sections.map(() => <path class="tr"/>)}<path class="needle"/></svg>
       <input type="range" min="0" max="1000" value={Math.round(500 / n)} aria-label="Section">
       <div class="stations" style={`--n:${n}`}>{sections.map(({ s }, i) => <a href={`/${s.id}/`} aria-current={i === 0 ? "true" : undefined}>{s.data.title}</a>)}</div>
     </div>
@@ -28,7 +24,7 @@ const n = sections.length;
       <section class="panel" data-i={i}>
         <div>
           <h2><a href={`/${s.id}/`}>{s.data.title}</a></h2>
-          <p class="muted">{s.data.summary}</p>
+          <p class="muted">{s.data.line}</p>
           <ul>{list.map((x) => <li><a href={itemHref(x)}><span>{x.data.title}</span><span class="muted">{x.data.kind}</span></a></li>)}</ul>
         </div>
         {lead.data.image && <a class="shot" href={itemHref(lead)}><Image src={lead.data.image} alt={lead.data.alt!} width={1000} loading={i ? "lazy" : "eager"} /></a>}
@@ -39,22 +35,20 @@ const n = sections.length;
 </Base>
 <style>
   .home{padding-block:44px 72px;flex:1}
-  h1{font-size:clamp(42px,5.4vw,68px);letter-spacing:-.022em}
-  .intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:20px 56px;align-items:end}
-  .name{font:400 26px/1.2 var(--serif)}.who .muted{margin-top:4px;font-size:15px}
-  .links{display:flex;gap:20px;margin-top:4px}.links a{display:flex;align-items:center;min-height:40px;font-size:15px;font-weight:500;text-decoration:none}.links a:hover{text-decoration:underline}
+  h1{font-size:clamp(42px,6vw,76px);line-height:1.06;letter-spacing:-.022em}
+  .by{display:flex;flex-wrap:wrap;gap:2px 14px;margin-bottom:16px;font-size:16px}.by b{font-weight:600}.by span{color:var(--muted)}
   .tuner{display:none;margin-top:32px}
   :global(.js) .tuner{display:block}
   .tuner svg{display:block;width:100%;height:clamp(140px,18vw,220px)}
   .tuner path{fill:none;stroke:var(--line);stroke-width:1;vector-effect:non-scaling-stroke;opacity:.6}
-  .tuner .tr{stroke:var(--trace);stroke-width:2;opacity:1}.tuner .needle{stroke:var(--signal);stroke-width:2;opacity:1}
+  .tuner .tr{stroke:var(--trace);stroke-width:2;opacity:.34;stroke-linejoin:round;transition:opacity .25s}.tuner .tr.on{opacity:1;stroke-width:2.4}.tuner .needle{stroke:var(--signal);stroke-width:2;opacity:1}
   .tuner input{display:block;width:100%;height:44px;margin:0;accent-color:var(--signal);cursor:pointer}
   .stations{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
   .stations a{display:grid;place-items:center;min-height:48px;color:var(--muted);text-decoration:none;font-weight:500;font-size:clamp(14px,1.7vw,20px)}
   .stations a:hover{color:var(--ink)}.stations a[aria-current]{color:var(--signal)}
   .panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 56px;align-items:start;margin-top:36px;padding-top:40px;border-top:1px solid var(--line)}
   .panel h2{font-size:42px}.panel h2 a{color:var(--ink);text-decoration:none}.panel h2 a:hover{color:var(--trace)}
-  .panel p{margin:8px 0 20px}
+  .panel p{margin:8px 0 20px;font:400 20px/1.4 var(--serif)}
   ul{margin:0;padding:0;list-style:none}
   .panel li a{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:47px;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
   .panel li a:hover{color:var(--trace)}.panel li .muted{font-size:14px;white-space:nowrap}
@@ -62,30 +56,36 @@ const n = sections.length;
   .recent{margin-top:64px}.recent h2{font-size:26px;margin-bottom:12px}
   .recent ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:0 40px}
   .recent a{display:grid;gap:2px;padding:14px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}.recent .muted{font-size:14px}.recent b{font-weight:600}.recent a:hover b{color:var(--trace)}
-  @media(max-width:760px){.home{padding-top:28px}.intro{grid-template-columns:minmax(0,1fr)}.panel{grid-template-columns:minmax(0,1fr);padding-top:28px;margin-top:20px}.panel h2{font-size:34px}}
+  @media(max-width:760px){.home{padding-top:28px}.panel{grid-template-columns:minmax(0,1fr);padding-top:28px;margin-top:20px}.panel h2{font-size:34px}}
 </style>
 <script>
   const root = document.querySelector<HTMLElement>(".tuner")!, n = Number(root.dataset.n);
   const q = <T extends Element>(s: string) => root.querySelector<T>(s)!;
-  const input = q<HTMLInputElement>("input"), trace = q("path.tr"), needle = q("path.needle");
+  const input = q<HTMLInputElement>("input"), traces = [...root.querySelectorAll("path.tr")], needle = q("path.needle");
   const stations = [...root.querySelectorAll<HTMLAnchorElement>(".stations a")], panels = [...document.querySelectorAll<HTMLElement>(".panel")];
   const at = (i: number) => (i + 0.5) / n, still = matchMedia("(prefers-reduced-motion: reduce)");
   q("path.grid").setAttribute("d", Array.from({ length: 31 }, (_, i) => `M${i * 40} 0V300`).join("") + Array.from({ length: 7 }, (_, i) => `M0 ${i * 50}H1200`).join(""));
   let x = at(0), shown = -1, raf = 0;
-  // Each section is a resonance: a Lorentzian line whose height follows how close the dial is.
+  // One signal, drawn as each subject sees it: a carrier, a pulse with its echo, bits, a window on a screen, a house.
+  const line = (f: (u: number) => number) => Array.from({ length: 241 }, (_, i) => [i, 150 - f(i / 240)]);
+  const bell = (u: number, c: number, w: number) => Math.exp(-(((u - c) / w) ** 2));
+  const hiss = (i: number) => 5 * Math.sin(i * 1.7) * Math.sin(i * 0.61 + 1);
+  const bits = [1, 0, 1, 1, 0, 0, 1, 0, 1, 1, 1, 0];
+  const shapes: number[][][] = [
+    line((u) => 92 * Math.sin(u * Math.PI) ** 0.7 * Math.sin(u * 2 * Math.PI * 7)),
+    line((u) => 110 * bell(u, 0.2, 0.07) * Math.sin(u * 2 * Math.PI * (18 + 22 * u)) + 30 * bell(u, 0.72, 0.06) * Math.sin(u * 2 * Math.PI * 30) + hiss(u * 240)),
+    [[0, 150], [12, 150], ...bits.flatMap((b, i) => [[12 + i * 18, b ? 82 : 218], [30 + i * 18, b ? 82 : 218]]), [228, 150], [240, 150]],
+    [[0, 150], [30, 150], [30, 62], [210, 62], [210, 92], [30, 92], [30, 238], [210, 238], [210, 92], [84, 92], [84, 238], [84, 206], [108, 206], [108, 176], [134, 176], [134, 190], [160, 190], [160, 136], [188, 136], [210, 150], [240, 150]],
+    [[0, 150], [28, 150], [28, 232], [118, 232], [118, 132], [73, 78], [28, 132], [28, 150], [28, 132], [118, 132], [204, 112], [204, 206], [118, 232], [118, 132], [73, 78], [162, 60], [204, 112]],
+  ];
+  traces.forEach((t, i) => t.setAttribute("d", shapes[i].map(([a, y], k) => `${k ? "L" : "M"}${((i + a / 240) * 1200) / n} ${y.toFixed(1)}`).join("")));
   function draw() {
-    const gain = stations.map((_, i) => 0.24 + 0.76 * Math.exp(-((((at(i) - x) * n) / 0.42) ** 2)));
-    let d = "";
-    for (let p = 0; p <= 1200; p += 2) {
-      const u = p / 1200, y = gain.reduce((s, g, i) => s + g / (1 + (((u - at(i)) * n) / 0.05) ** 2), 0);
-      const noise = 0.012 * Math.sin(p * 0.9) + 0.01 * Math.sin(p * 0.37 + 1) + 0.008 * Math.sin(p * 1.7 + 2);
-      d += `${p ? "L" : "M"}${p} ${(274 - 244 * Math.min(1.02, y) - 150 * noise).toFixed(1)}`;
-    }
-    trace.setAttribute("d", d); needle.setAttribute("d", `M${(x * 1200).toFixed(1)} 0V300`);
+    needle.setAttribute("d", `M${(x * 1200).toFixed(1)} 0V300`);
     const near = Math.max(0, Math.min(n - 1, Math.floor(x * n)));
     if (near === shown) return;
     shown = near; input.setAttribute("aria-valuetext", stations[near].textContent!);
     stations.forEach((a, i) => (i === near ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
+    traces.forEach((t, i) => t.classList.toggle("on", i === near));
     panels.forEach((p, i) => { p.hidden = i !== near; });
   }
   function glide(to: number) {
