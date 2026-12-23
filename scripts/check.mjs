@@ -3,7 +3,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
 const dist = "dist", errors = [];
-const elsewhere = ["/rf-academy/", "/aluvahome/"]; // other repos on the same domain
+const elsewhere = ["/rf-academy/"]; // other repos on the same domain
 const walk = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : [p]; });
 const pages = walk(dist).filter((p) => p.endsWith(".html") && !p.includes("/labs/"));
 

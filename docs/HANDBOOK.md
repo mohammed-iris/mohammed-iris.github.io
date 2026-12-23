@@ -5,12 +5,11 @@
 | Address | Holds | Repo |
 |---|---|---|
 | `/` | Main page | this one |
-| `/radio/` `/radar/` `/networks/` `/apps/` `/3d/` | Sections | this one |
+| `/radio/` `/radar/` `/networks/` `/apps/` | Sections | this one |
 | `/<section>/<item>/` | Project pages and framed simulations | this one |
 | `/map/`, `/about/` | Map of all work, profile | this one |
 | `/labs/<id>/` | Standalone simulations, full screen | this one |
 | `/rf-academy/` | Story, atlas, roadmap, radio and radar labs | rf-academy |
-| `/aluvahome/` | Home 3D viewer | aluvahome |
 
 ## Publishing
 
