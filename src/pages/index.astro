@@ -24,7 +24,7 @@ const n = sections.length;
       <section class="panel" data-i={i}>
         <div>
           <h2><a href={`/${s.id}/`}>{s.data.title}</a></h2>
-          <p class="muted">{s.data.summary}</p>
+          <p class="muted">{s.data.line}</p>
           <ul>{list.map((x) => <li><a href={itemHref(x)}><span>{x.data.title}</span><span class="muted">{x.data.kind}</span></a></li>)}</ul>
         </div>
         {lead.data.image && <a class="shot" href={itemHref(lead)}><Image src={lead.data.image} alt={lead.data.alt!} width={1000} loading={i ? "lazy" : "eager"} /></a>}
@@ -48,7 +48,7 @@ const n = sections.length;
   .stations a:hover{color:var(--ink)}.stations a[aria-current]{color:var(--signal)}
   .panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 56px;align-items:start;margin-top:36px;padding-top:40px;border-top:1px solid var(--line)}
   .panel h2{font-size:42px}.panel h2 a{color:var(--ink);text-decoration:none}.panel h2 a:hover{color:var(--trace)}
-  .panel p{margin:8px 0 20px}
+  .panel p{margin:8px 0 20px;font:400 20px/1.4 var(--serif)}
   ul{margin:0;padding:0;list-style:none}
   .panel li a{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:47px;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
   .panel li a:hover{color:var(--trace)}.panel li .muted{font-size:14px;white-space:nowrap}
