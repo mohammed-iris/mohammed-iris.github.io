@@ -63,7 +63,7 @@ button,input{font:inherit;color:inherit}
 
 .framed{display:flex;flex-direction:column;padding:16px 20px 20px;max-width:none}
 .framed .head{align-items:center;margin-bottom:14px}.framed h1{font-size:28px}.framed .head p{font-size:15px;margin-top:4px}
-.framed iframe{flex:1;width:100%;min-height:620px;border:1px solid var(--line);border-radius:var(--r2);background:var(--panel)}
+.framed iframe{flex:1;width:100%;min-height:740px;border:1px solid var(--line);border-radius:var(--r2);background:var(--panel)}
 
 .foot{border-top:1px solid var(--line);color:var(--muted);font-size:14px}
 .foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-block:20px;max-width:none}.foot nav{display:flex;gap:20px}
