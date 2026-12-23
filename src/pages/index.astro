@@ -39,9 +39,9 @@ const n = sections.length;
   .by{display:flex;flex-wrap:wrap;gap:2px 14px;margin-bottom:16px;font-size:16px}.by b{font-weight:600}.by span{color:var(--muted)}
   .tuner{display:none;margin-top:32px}
   :global(.js) .tuner{display:block}
-  .tuner svg{display:block;width:100%;height:clamp(140px,18vw,220px)}
+  .tuner svg{cursor:pointer;display:block;width:100%;height:clamp(140px,18vw,220px)}
   .tuner path{fill:none;stroke:var(--line);stroke-width:1;vector-effect:non-scaling-stroke;opacity:.6}
-  .tuner .tr{stroke:var(--trace);stroke-width:2;opacity:.34;stroke-linejoin:round;transition:opacity .25s}.tuner .tr.on{opacity:1;stroke-width:2.4}.tuner .needle{stroke:var(--signal);stroke-width:2;opacity:1}
+  .tuner .tr{stroke:var(--trace);stroke-width:2;opacity:.34;stroke-linejoin:round;transition:opacity .25s}.tuner .tr.near{opacity:.7}.tuner .tr.on{opacity:1;stroke-width:2.4}.tuner .needle{stroke:var(--signal);stroke-width:2;opacity:1}
   .tuner input{display:block;width:100%;height:44px;margin:0;accent-color:var(--signal);cursor:pointer}
   .stations{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
   .stations a{display:grid;place-items:center;min-height:48px;color:var(--muted);text-decoration:none;font-weight:500;font-size:clamp(14px,1.7vw,20px)}
@@ -99,5 +99,11 @@ const n = sections.length;
   input.addEventListener("keydown", (e) => { const s = ({ ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 } as Record<string, number>)[e.key]; if (s) { e.preventDefault(); glide(at(Math.max(0, Math.min(n - 1, shown + s)))); } });
   // The first click tunes; a click on the tuned section opens it.
   stations.forEach((a, i) => a.addEventListener("click", (e) => { if (i !== shown && !e.metaKey && !e.ctrlKey) { e.preventDefault(); glide(at(i)); } }));
+  // The shapes act like the names under them: the first click tunes, the next one opens.
+  const plot = q<SVGSVGElement>("svg");
+  const over = (e: MouseEvent) => { const b = plot.getBoundingClientRect(); return Math.max(0, Math.min(n - 1, Math.floor(((e.clientX - b.left) / b.width) * n))); };
+  plot.addEventListener("click", (e) => stations[over(e)].click());
+  plot.addEventListener("pointermove", (e) => traces.forEach((t, i) => t.classList.toggle("near", e.pointerType === "mouse" && i === over(e))));
+  plot.addEventListener("pointerleave", () => traces.forEach((t) => t.classList.remove("near")));
   draw();
 </script>
