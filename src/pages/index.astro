@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import { getEntry } from "astro:content";
+import "@fontsource-variable/newsreader/wght-italic.css";
 import Base from "../layouts/Base.astro";
 import { dateText, getItems, getSections, inSection, itemHref } from "../lib/site";
 const items = await getItems();
@@ -12,8 +13,11 @@ const n = sections.length;
 <Base description="Projects and studies by Mohammed Iris: radio, radar, networks, software and 3D.">
   <main id="main" class="wrap home">
     <div class="intro">
-      <p class="by"><b>Mohammed Iris</b><span>Network engineer by trade. Physicist by curiosity.</span></p>
       <h1>Follow the signal.</h1>
+      <figure class="who">
+        <blockquote>Network engineer by trade.<br>Physicist by curiosity.</blockquote>
+        <figcaption><b>Mohammed Iris</b><span><a href="/about/">About</a><a href="https://www.linkedin.com/in/mohammediris/">LinkedIn</a><a href="https://github.com/mohammed-iris">GitHub</a></span></figcaption>
+      </figure>
     </div>
     <div class="tuner" data-n={n}>
       <svg viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path class="grid"/>{sections.map(() => <path class="tr"/>)}<path class="needle"/></svg>
@@ -36,7 +40,11 @@ const n = sections.length;
 <style>
   .home{padding-block:44px 72px;flex:1}
   h1{font-size:clamp(42px,6vw,76px);line-height:1.06;letter-spacing:-.022em}
-  .by{display:flex;flex-wrap:wrap;gap:2px 14px;margin-bottom:16px;font-size:16px}.by b{font-weight:600}.by span{color:var(--muted)}
+  .intro{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px 48px}
+  .who{margin:0;padding-left:24px;border-left:1px solid var(--signal)}
+  blockquote{margin:0;font:italic 400 clamp(21px,2vw,26px)/1.34 var(--serif);letter-spacing:-.005em}
+  figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;margin-top:8px;font-size:14px}figcaption b{font-weight:500}
+  figcaption span{display:flex;gap:16px}figcaption a{display:flex;align-items:center;min-height:32px;color:var(--muted);text-decoration:none}figcaption a:hover{color:var(--ink)}
   .tuner{display:none;margin-top:32px}
   :global(.js) .tuner{display:block}
   .tuner svg{cursor:pointer;display:block;width:100%;height:clamp(140px,18vw,220px)}
@@ -56,7 +64,7 @@ const n = sections.length;
   .recent{margin-top:64px}.recent h2{font-size:26px;margin-bottom:12px}
   .recent ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:0 40px}
   .recent a{display:grid;gap:2px;padding:14px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}.recent .muted{font-size:14px}.recent b{font-weight:600}.recent a:hover b{color:var(--trace)}
-  @media(max-width:760px){.home{padding-top:28px}.panel{grid-template-columns:minmax(0,1fr);padding-top:28px;margin-top:20px}.panel h2{font-size:34px}}
+  @media(max-width:760px){.home{padding-top:28px}figcaption a{min-height:44px}.panel{grid-template-columns:minmax(0,1fr);padding-top:28px;margin-top:20px}.panel h2{font-size:34px}}
 </style>
 <script>
   const root = document.querySelector<HTMLElement>(".tuner")!, n = Number(root.dataset.n);
