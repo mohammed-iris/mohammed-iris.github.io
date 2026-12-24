@@ -1,6 +1,6 @@
 ---
 title: RF Lab
-seoTitle: "RF Lab: radio network planning simulator"
+seoTitle: "RF Lab: features, radio model and Docker setup"
 section: apps
 group: Web
 kind: Web
