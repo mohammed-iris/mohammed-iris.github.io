@@ -32,6 +32,8 @@ const items = defineCollection({
     open: z.string().optional(),
     /** A page shown inside the site frame. */
     embed: z.string().optional(),
+    /** The app itself, when it runs in the browser from its own repo on this domain. */
+    app: z.string().regex(/^\/[a-z0-9-]+\/$/).optional(),
     source: z.string().url().optional(),
     download: z.string().url().optional(),
     image: image().optional(),

@@ -16,7 +16,7 @@ const d = item.data;
 const { Content } = await render(item);
 const here = `/${section.id}/${item.id}/`, name = d.seoTitle ?? d.title;
 const data = [crumbs([[section.data.title, `/${section.id}/`], [d.title, here]]), d.source ? software(name, d.summary, here, d.source) : lesson(name, d.summary, here, d.kind)];
-const card = ({ "ospf-lab": "ospf", scanarr: "scanarr", "network-tools": "mcastscope" } as Record<string, string>)[item.id];
+const card = ({ "ospf-lab": "ospf", scanarr: "scanarr", "network-tools": "mcastscope", "rf-lab": "rf-lab" } as Record<string, string>)[item.id];
 ---
 <Layout title={name} image={card} data={data} description={d.summary} section={section} framed={!!d.embed}>
   <div class="head">
@@ -27,6 +27,7 @@ const card = ({ "ospf-lab": "ospf", scanarr: "scanarr", "network-tools": "mcasts
     </div>
     <div class="acts">
       {d.embed && <a class="btn" href={d.embed}>Full screen</a>}
+      {d.app && <a class="btn main" href={d.app}>Open app</a>}
       {d.download && <a class="btn main" href={d.download}>Download</a>}
       {d.source && <a class="btn" href={d.source}>Source</a>}
     </div>

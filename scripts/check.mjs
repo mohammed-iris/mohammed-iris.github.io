@@ -3,7 +3,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
 const dist = "dist", errors = [];
-const elsewhere = ["/rf-academy/"]; // other repos on the same domain
+const elsewhere = ["/rf-academy/", "/rf-lab/"]; // other repos on the same domain
 const walk = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : [p]; });
 const pages = walk(dist).filter((p) => p.endsWith(".html") && !p.includes("/labs/"));
 
@@ -42,7 +42,7 @@ for (const page of pages.filter((p) => !p.endsWith("404.html"))) {
   if (!card || !existsSync(join(dist, card))) fail(`no preview picture ${card ?? ""}`);
   try { JSON.parse(html.match(/application\/ld\+json">([\s\S]*?)<\/script>/)[1]); } catch { fail("structured data is missing or broken"); }
 }
-for (const [, url] of readFileSync(join(dist, "sitemap.xml"), "utf8").matchAll(/<loc>https:\/\/[^/]+([^<]+)</g)) if (!existsSync(join(dist, url, "index.html"))) errors.push(`sitemap.xml: no page ${url}`);
+for (const [, url] of readFileSync(join(dist, "sitemap.xml"), "utf8").matchAll(/<loc>https:\/\/[^/]+([^<]+)</g)) if (!elsewhere.includes(url) && !existsSync(join(dist, url, "index.html"))) errors.push(`sitemap.xml: no page ${url}`);
 
 const { color } = JSON.parse(readFileSync("src/styles/tokens.json", "utf8"));
 const lum = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)).reduce((s, c, i) => s + c * [0.2126, 0.7152, 0.0722][i], 0);

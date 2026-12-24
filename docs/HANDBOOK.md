@@ -13,6 +13,20 @@
 | `/robots.txt`, `/sitemap.xml` | Search engines: this repo's pages, and a pointer to `/rf-academy/sitemap.xml` | this one |
 | `/og/` | Link preview pictures, 1200 × 630 | this one |
 | `/rf-academy/<page>/` | Story, atlas, roadmap, radio and radar labs | rf-academy |
+| `/rf-lab/` | The RF Lab app | rf-lab |
+
+## Repos
+
+This repo is the hub: the frame, the section pages, one page per project, `robots.txt` and the main sitemap. A project keeps its own repo, and GitHub Pages serves it at `mohammediris.com/<repo>/` when it has a website.
+
+| New work | Where it goes | What to add here |
+|---|---|---|
+| App or tool to download | Its own repo, no website | An item with page text, `source:` and `download:` |
+| App that runs in the browser | Its own repo, with GitHub Pages | An item with page text and `app: /<repo>/`, and the address in `elsewhere` in `scripts/check.mjs`. The sitemap follows |
+| Many pages of teaching material | Its own repo, with GitHub Pages and its own `sitemap.xml` | An item, and one `Sitemap:` line in `public/robots.txt` |
+| Single simulation or note | This repo | An item with `embed:` or page text |
+
+A page published from another repo needs a title, a description, a canonical address, a preview picture and a "Main page" link.
 
 ## Publishing
 
@@ -23,7 +37,7 @@
 
 | Source | Steps |
 |---|---|
-| Repo with its own page | `open:` with its address |
+| Page in another repo | `open:` with its address, or `app:` and page text for a browser app |
 | App or tool | Write the page text under the front matter; add `source:` and `download:` |
 | Claude artifact | Copy its files to `public/labs/<id>/`, set `embed: /labs/<id>/index.html` |
 | Note | Write it under the front matter with `kind: Notes` |
