@@ -7,6 +7,6 @@ order: 2
 summary: Live PPI with sea clutter, rain, CFAR and tracking.
 status: published
 updated: 2026-11-20
-open: /rf-academy/#lab/radar-trainer
+open: /rf-academy/surface-radar-trainer/
 keywords: [PPI, X-band, S-band, PRF]
 ---

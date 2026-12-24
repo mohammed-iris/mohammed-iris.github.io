@@ -7,7 +7,7 @@ order: 5
 summary: Dipole and monopole pattern, gain and feed resistance against length.
 status: published
 updated: 2026-12-10
-open: /rf-academy/#lab/antenna-length
+open: /rf-academy/antenna-length/
 related: [aesa-radar]
 keywords: [dipole, monopole, resonance]
 ---

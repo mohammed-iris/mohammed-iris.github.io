@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mohammediris.com/sitemap.xml
+Sitemap: https://mohammediris.com/rf-academy/sitemap.xml

@@ -7,5 +7,5 @@ order: 4
 summary: Range resolution from a long pulse, with a worked example.
 status: published
 updated: 2026-12-23
-open: /rf-academy/#lab/chirp
+open: /rf-academy/pulse-compression/
 ---

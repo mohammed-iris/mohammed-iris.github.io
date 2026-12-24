@@ -7,6 +7,6 @@ order: 3
 summary: Bands, services, radio blocks and antennas, 3 kHz to 300 GHz.
 status: published
 updated: 2026-12-19
-open: /rf-academy/#atlas
+open: /rf-academy/spectrum-atlas/
 keywords: [VHF, UHF, HF, SHF, band, FM, DAB, GPS, airband]
 ---

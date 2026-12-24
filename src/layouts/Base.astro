@@ -6,9 +6,10 @@ import "@fontsource/ibm-plex-sans/600.css";
 import "../styles/site.css";
 import { tokenCss } from "../lib/tokens";
 import { getItems, getSections, itemHref } from "../lib/site";
+import { person } from "../lib/schema";
 
-interface Props { title?: string; description: string; section?: string }
-const { title, description, section } = Astro.props;
+interface Props { title?: string; description: string; section?: string; image?: string; data?: object[] }
+const { title, description, section, image = "home", data = [] } = Astro.props;
 const sections = await getSections();
 const names = new Map(sections.map((s) => [s.id, s.data.title]));
 const seen = new Set<string>();
@@ -19,6 +20,10 @@ const index = (await getItems()).flatMap((i) => {
   return [{ t: i.data.title, s: names.get(i.data.section.id), h: href, k: [i.data.summary, i.data.kind, ...i.data.keywords].join(" ").toLowerCase() }];
 });
 const here = Astro.url.pathname;
+const url = new URL(here, Astro.site).href, card = new URL(`/og/${image}.jpg`, Astro.site).href;
+const fullTitle = title ? `${title} · Mohammed Iris` : "Mohammed Iris · Network engineer, radio and radar simulations";
+const missing = here.startsWith("/404");
+const ld = JSON.stringify({ "@context": "https://schema.org", "@graph": [person, ...data] }).replace(/</g, "\\u003c");
 const cur = (p: string) => (here === p ? "page" : undefined);
 ---
 <!doctype html>
@@ -26,9 +31,21 @@ const cur = (p: string) => (here === p ? "page" : undefined);
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title ? `${title} · Resonant Curiosity` : "Resonant Curiosity · Mohammed Iris"}</title>
+<title>{fullTitle}</title>
 <meta name="description" content={description}>
-<link rel="canonical" href={new URL(here, Astro.site)}>
+{missing ? <meta name="robots" content="noindex"> : <Fragment>
+<link rel="canonical" href={url}>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mohammed Iris">
+<meta property="og:title" content={title ?? fullTitle}>
+<meta property="og:description" content={description}>
+<meta property="og:url" content={url}>
+<meta property="og:image" content={card}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script is:inline type="application/ld+json" set:html={ld}></script>
+</Fragment>}
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <style is:inline set:html={tokenCss}></style>
 <script is:inline>document.documentElement.classList.add("js")</script>

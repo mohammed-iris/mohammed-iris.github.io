@@ -1,5 +1,6 @@
 ---
 title: Network tools
+seoTitle: "McastScope and MyDHCP: multicast analyser and DHCP server for Windows"
 section: networks
 group: Tools
 kind: Windows

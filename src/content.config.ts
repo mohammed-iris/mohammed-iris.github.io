@@ -6,6 +6,8 @@ const sections = defineCollection({
   loader: glob({ pattern: "*.md", base: "./src/content/sections" }),
   schema: z.object({
     title: z.string(),
+    seoTitle: z.string().max(70).optional(),
+    description: z.string().max(160),
     order: z.number(),
     summary: z.string(),
     line: z.string().max(40), // shown on the home page: suggests, never explains or gives steps
@@ -17,6 +19,8 @@ const items = defineCollection({
   loader: glob({ pattern: "*.md", base: "./src/content/items" }),
   schema: ({ image }) => z.object({
     title: z.string(),
+    /** Title for search results and link previews, when `title` alone says too little there. */
+    seoTitle: z.string().max(70).optional(),
     section: reference("sections"),
     group: z.string(),
     kind: z.string(),

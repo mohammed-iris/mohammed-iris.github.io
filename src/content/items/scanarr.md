@@ -1,5 +1,6 @@
 ---
 title: Scanarr
+seoTitle: "Scanarr: self-hosted torrent search and media organizer"
 section: apps
 group: Self-hosted
 kind: Docker, Android

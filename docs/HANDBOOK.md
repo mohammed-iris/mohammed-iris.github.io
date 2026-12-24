@@ -10,7 +10,9 @@
 | `/map/`, `/about/` | Map of all work, profile | this one |
 | `/labs/<id>/` | Standalone simulations, full screen | this one |
 | `/shared.css` | Colours and fonts for pages Astro does not build | this one |
-| `/rf-academy/` | Story, atlas, roadmap, radio and radar labs | rf-academy |
+| `/robots.txt`, `/sitemap.xml` | Search engines: this repo's pages, and a pointer to `/rf-academy/sitemap.xml` | this one |
+| `/og/` | Link preview pictures, 1200 × 630 | this one |
+| `/rf-academy/<page>/` | Story, atlas, roadmap, radio and radar labs | rf-academy |
 
 ## Publishing
 
@@ -31,6 +33,7 @@
 
 ```yaml
 title: OSPF lab
+seoTitle: Interactive OSPF lab and simulator   # optional: search results and link previews, 70 characters
 section: networks
 group: Simulators          # heading in the sidebar
 kind: Simulation
@@ -55,6 +58,13 @@ The build stops if a field is missing, unknown or misspelled.
 - Works on a phone and with a keyboard.
 - Screenshots match the current version.
 - Every link opens for a visitor who is not signed in. A file in a private repo does not.
+
+## Search
+
+- Search engines ignore everything after `#`. A page that should be found needs a path, its own title and description, and text in the HTML.
+- `seoTitle` says what a page is in the words people search for. The heading on the page stays `title`.
+- Structured data (`src/lib/schema.ts`) states only what the page also shows.
+- RF Academy addresses are listed in `scripts/rf-academy-routes.txt`; publish a new page there before linking to it here.
 
 ## Writing
 
