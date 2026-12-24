@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import { profile } from "../lib/schema";
 const work = [
   ["Enterprise networking", "Campus and multi-floor switching, routing and Wi-Fi 7.", "Cisco, Aruba, Ruckus, Huawei"],
   ["Security and secure WAN", "High-availability firewalls, segmentation, VPN and SD-WAN.", "FortiGate"],
@@ -14,7 +15,7 @@ const reading: [string, [string, string][]][] = [
   ["Engineering", [["Julia Evans", "https://jvns.ca/"], ["Ben Eater", "https://eater.net/"], ["Hackaday", "https://hackaday.com/"]]],
 ];
 ---
-<Base title="About" description="Mohammed Iris, senior network engineer in Abu Dhabi.">
+<Base title="About" description="Mohammed Iris, senior network engineer in Abu Dhabi: enterprise networks, firewalls, SD-WAN, radar and surveillance systems for critical infrastructure." data={[profile]}>
   <main id="main" class="wrap about">
     <div class="head"><div><h1>Mohammed Iris</h1><p>Senior network engineer, Abu Dhabi</p></div><div class="acts"><a class="btn main" href="https://www.linkedin.com/in/mohammediris/">LinkedIn</a><a class="btn" href="https://github.com/mohammed-iris">GitHub</a></div></div>
     <p class="bio">Nine-plus years designing, securing and commissioning networks for critical infrastructure in the UAE: firewalls, switching, SD-WAN, radar and surveillance systems.</p>

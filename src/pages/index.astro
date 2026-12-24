@@ -3,6 +3,7 @@ import { Image } from "astro:assets";
 import { getEntry } from "astro:content";
 import "@fontsource-variable/newsreader/wght-italic.css";
 import Base from "../layouts/Base.astro";
+import { website } from "../lib/schema";
 import { dateText, getItems, getSections, inSection, itemHref } from "../lib/site";
 const items = await getItems();
 const sections = await Promise.all((await getSections()).map(async (s) => ({ s, lead: await getEntry(s.data.lead), list: inSection(items, s.id).slice(0, 5) })));
@@ -10,7 +11,7 @@ const seen = new Set<string>();
 const recent = [...items].sort((a, b) => +b.data.updated - +a.data.updated).filter((i) => { const k = i.data.section.id; if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 4);
 const n = sections.length;
 ---
-<Base description="Projects and studies by Mohammed Iris: radio, radar, networks and software.">
+<Base description="Mohammed Iris, network engineer in Abu Dhabi. Interactive simulations of radio, antennas, radar and OSPF, with network tools and self-hosted apps." data={[website]}>
   <main id="main" class="wrap home">
     <div class="intro">
       <h1>Follow the signal.</h1>

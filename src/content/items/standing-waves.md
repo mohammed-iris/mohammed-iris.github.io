@@ -7,6 +7,6 @@ order: 6
 summary: Reflection, VSWR and return loss on a feed line.
 status: published
 updated: 2026-12-09
-open: /rf-academy/#lab/standing-waves
+open: /rf-academy/standing-waves/
 keywords: [SWR, mismatch, coax]
 ---

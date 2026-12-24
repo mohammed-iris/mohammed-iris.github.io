@@ -23,12 +23,26 @@ for (const page of walk(join(dist, "labs")).filter((p) => p.endsWith(".html"))) 
   const html = readFileSync(page, "utf8"), fail = (m) => errors.push(`${page}: ${m}`);
   if (!/<a [^>]*href="\/"/.test(html)) fail("no link to the main page");
   if (!html.includes('href="/shared.css"')) fail("does not use /shared.css");
-  for (const [, url] of html.matchAll(/<(?:script|link)[^>]+(?:src|href)="(https?:[^"]*)"/g)) fail(`loads ${url}`);
+  for (const [, url] of html.matchAll(/<(?:script|link(?! rel="canonical"))[^>]+(?:src|href)="(https?:[^"]*)"/g)) fail(`loads ${url}`);
 }
 // Addresses in the other repos on this domain. Update the list when one moves.
 const routes = readFileSync("scripts/rf-academy-routes.txt", "utf8").split("\n").filter(Boolean);
-for (const page of pages) for (const [, hash] of readFileSync(page, "utf8").matchAll(/href="\/rf-academy\/#([^"]+)"/g))
-  if (!routes.includes(hash)) errors.push(`${page}: unknown RF Academy address #${hash}`);
+for (const page of pages) for (const [, path] of readFileSync(page, "utf8").matchAll(/href="\/rf-academy\/([^"]*)"/g))
+  if (!routes.includes(path.replace(/\/$/, ""))) errors.push(`${page}: unknown RF Academy address ${path}`);
+
+// Search: every page has its own title and description, a preview picture that exists, and valid structured data.
+const seen = new Map();
+for (const page of pages.filter((p) => !p.endsWith("404.html"))) {
+  const html = readFileSync(page, "utf8"), fail = (m) => errors.push(`${page}: ${m}`);
+  for (const [what, re] of [["title", /<title>([^<]+)</], ["description", /<meta name="description" content="([^"]+)"/]]) {
+    const text = html.match(re)?.[1]; if (!text) { fail(`no ${what}`); continue; }
+    if (seen.has(what + text)) fail(`same ${what} as ${seen.get(what + text)}`); seen.set(what + text, page);
+  }
+  const card = html.match(/property="og:image" content="https:\/\/[^/]+([^"]+)"/)?.[1];
+  if (!card || !existsSync(join(dist, card))) fail(`no preview picture ${card ?? ""}`);
+  try { JSON.parse(html.match(/application\/ld\+json">([\s\S]*?)<\/script>/)[1]); } catch { fail("structured data is missing or broken"); }
+}
+for (const [, url] of readFileSync(join(dist, "sitemap.xml"), "utf8").matchAll(/<loc>https:\/\/[^/]+([^<]+)</g)) if (!existsSync(join(dist, url, "index.html"))) errors.push(`sitemap.xml: no page ${url}`);
 
 const { color } = JSON.parse(readFileSync("src/styles/tokens.json", "utf8"));
 const lum = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)).reduce((s, c, i) => s + c * [0.2126, 0.7152, 0.0722][i], 0);

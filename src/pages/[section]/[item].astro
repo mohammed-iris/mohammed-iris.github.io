@@ -3,6 +3,7 @@ import { Image } from "astro:assets";
 import { render } from "astro:content";
 import Layout from "../../layouts/Section.astro";
 import { getItems, getSections, hasPage } from "../../lib/site";
+import { crumbs, lesson, software } from "../../lib/schema";
 export const getStaticPaths = async () => {
   const sections = await getSections();
   return (await getItems()).filter(hasPage).map((item) => ({
@@ -13,8 +14,11 @@ export const getStaticPaths = async () => {
 const { item, section } = Astro.props;
 const d = item.data;
 const { Content } = await render(item);
+const here = `/${section.id}/${item.id}/`, name = d.seoTitle ?? d.title;
+const data = [crumbs([[section.data.title, `/${section.id}/`], [d.title, here]]), d.source ? software(name, d.summary, here, d.source) : lesson(name, d.summary, here, d.kind)];
+const card = ({ "ospf-lab": "ospf", scanarr: "scanarr", "network-tools": "mcastscope" } as Record<string, string>)[item.id];
 ---
-<Layout title={d.title} description={d.summary} section={section} framed={!!d.embed}>
+<Layout title={name} image={card} data={data} description={d.summary} section={section} framed={!!d.embed}>
   <div class="head">
     <div>
       <nav class="path" aria-label="Path"><a href="/">Home</a><span aria-hidden="true">/</span><a href={`/${section.id}/`}>{section.data.title}</a></nav>
@@ -27,7 +31,7 @@ const { Content } = await render(item);
       {d.source && <a class="btn" href={d.source}>Source</a>}
     </div>
   </div>
-  {d.embed ? <iframe src={d.embed} title={d.title} allow="fullscreen"></iframe> : <>
+  {d.embed ? <><iframe src={d.embed} title={d.title} allow="fullscreen"></iframe>{item.body?.trim() && <div class="prose"><Content /></div>}</> : <>
     {d.image && <div class="shot"><Image src={d.image} alt={d.alt!} width={1400} loading="eager" /></div>}
     <div class="prose"><Content /></div>
   </>}

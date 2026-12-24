@@ -3,12 +3,13 @@ import { Image } from "astro:assets";
 import { getEntry } from "astro:content";
 import Layout from "../../layouts/Section.astro";
 import { getItems, getSections, groupsOf, inSection, itemHref } from "../../lib/site";
+import { crumbs } from "../../lib/schema";
 export const getStaticPaths = async () => (await getSections()).map((s) => ({ params: { section: s.id }, props: { section: s } }));
 const { section } = Astro.props;
 const lead = await getEntry(section.data.lead);
 const groups = groupsOf(inSection(await getItems(), section.id).filter((i) => i.id !== lead.id));
 ---
-<Layout title={section.data.title} description={section.data.summary} section={section}>
+<Layout title={section.data.seoTitle ?? section.data.title} description={section.data.description} section={section} image={({ radio: "story", radar: "radar", networks: "ospf", apps: "scanarr" } as Record<string, string>)[section.id]} data={[crumbs([[section.data.title, `/${section.id}/`]])]}>
   <div class="head"><div><h1>{section.data.title}</h1><p>{section.data.summary}</p></div></div>
   <a class="lead" href={itemHref(lead)}>
     {lead.data.image && <Image src={lead.data.image} alt={lead.data.alt!} width={1000} loading="eager" />}
